@@ -105,6 +105,47 @@ table.fam td:first-child{text-align:left;padding-left:10px;white-space:nowrap}
 .btn{border:0;background:var(--accent);color:#fff;border-radius:12px;padding:11px;font-size:15px;font-weight:700;width:100%}
 .btn.sub{background:#efeae2;color:var(--ink);margin-top:8px}
 .note{font-size:11px;color:var(--sub);text-align:center;margin:6px 0 0}
+/* デザイン切り替え */
+.themes{display:flex;gap:6px;margin-top:8px}
+.themes button{flex:1;border:0;border-radius:8px;padding:6px 2px;background:#45433f;color:#ddd;font-size:11.5px}
+.themes button.on{background:#fff;color:#2b2a28;font-weight:700}
+.wsheet textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;min-height:70px;font-family:inherit}
+.wsheet .recent{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.wsheet .recent button{border:0;background:#efeae2;border-radius:99px;padding:6px 10px;font-size:13px}
+.wsheet label{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0 12px}
+/* iOS 標準 */
+body.t-ios{--bg:#f2f2f7;--card:#fff;--ink:#000;--sub:#8e8e93;--line:#e5e5ea;--accent:#007aff;--ok:#34c759;--ng:#ff3b30;--blue:#007aff}
+body.t-ios .bar h2{font-size:32px;font-weight:800;letter-spacing:.3px}
+body.t-ios .gridA{grid-template-columns:1fr;gap:0;background:#fff;border-radius:10px;overflow:hidden}
+body.t-ios .cardA{border-radius:0;border:0;border-bottom:1px solid var(--line);min-height:0;padding:10px 12px;display:grid;grid-template-columns:150px 1fr;align-items:center;background:#fff!important}
+body.t-ios .cardA.me{background:#f5f9ff!important}
+body.t-ios .cardA .nm{margin:0}
+body.t-ios .cardA .meal{margin:0;justify-self:start}
+body.t-ios .cardA .pill,body.t-ios .cardA .word{grid-column:2}
+body.t-ios .meal{border-radius:6px;font-size:12px;padding:3px 7px}
+body.t-ios .meal.y{background:none;color:var(--ok)}body.t-ios .meal.n{background:none;color:var(--ng)}body.t-ios .meal.u{background:none}
+body.t-ios .pbtn{background:#f2f2f7;border-radius:12px;font-weight:500}
+body.t-ios .pbtn.plus{border:1px dashed #c7c7cc;background:#fff}
+body.t-ios .word{background:none;padding:2px 0;color:#3c3c43}
+body.t-ios .mini{border-radius:10px}
+body.t-ios .dock{background:rgba(249,249,249,.94);border-top:.5px solid #c6c6c8}
+/* ポップ */
+body.t-pop{--bg:#fff4d6;--card:#fff;--ink:#2a2140;--sub:#8a7f9c;--line:#f0dfae;--accent:#ff5fa2;--ok:#1fb57a;--ng:#ff4757}
+body.t-pop .cardA{border-radius:24px;border:3px solid #2a2140;box-shadow:4px 4px 0 #2a2140}
+body.t-pop .cardA.me{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}
+body.t-pop .dockrow{grid-template-columns:repeat(3,1fr);gap:8px}
+body.t-pop .dockrow .pbtn{font-size:13px;padding:10px 2px;border:3px solid #2a2140;border-radius:18px;background:#fff;box-shadow:3px 3px 0 #2a2140}
+body.t-pop .dockrow .pbtn .e{font-size:28px}
+body.t-pop .bar h2{font-size:24px}
+/* ダーク */
+body.t-dark{--bg:#000;--card:#1c1c1e;--ink:#f2f2f7;--sub:#8e8e93;--line:#2c2c2e;--accent:#0a84ff;--ok:#30d158;--ng:#ff453a;--blue:#64d2ff}
+body.t-dark .cardA{background:#1c1c1e!important}
+body.t-dark .pbtn,body.t-dark .pill{background:#2c2c2e;color:var(--ink)}
+body.t-dark .pbtn.plus{background:#1c1c1e}
+body.t-dark .meal.y{background:#0f2e1a}body.t-dark .meal.n{background:#3a1512}body.t-dark .meal.u{background:#2c2c2e}
+body.t-dark .word{background:#2c2c2e}
+body.t-dark .mini,body.t-dark .sheet{background:#1c1c1e;color:var(--ink)}
+body.t-dark .av{filter:saturate(.7) brightness(.8)}
 </style>
 </head>
 <body>
@@ -115,12 +156,23 @@ table.fam td:first-child{text-align:left;padding-left:10px;white-space:nowrap}
     <button data-plan="B">案B<small>連絡帳（チャット）</small></button>
     <button data-plan="C">案C<small>大ボタン＋家族表</small></button>
   </div>
+  <div class="themes"><button data-th="warm">あたたか</button><button data-th="ios">iOS 標準</button><button data-th="pop">ポップ</button><button data-th="dark">ダーク</button></div>
   <div class="meta"><span>※データは端末内だけ（送信しません）</span>
     <label>自分＝<select id="meSel"></select></label></div>
 </header>
 <div class="desc" id="desc"></div>
 <div class="phone" id="phone"></div>
 
+<div class="modal" id="wmodal"><div class="sheet wsheet">
+  <h3>💬 ひとこと</h3>
+  <p>自分のカードに出ます（家族全員に見えます）。</p>
+  <textarea id="wtext" placeholder="例：牛乳買って帰ります"></textarea>
+  <div class="recent" id="wrecent"></div>
+  <label><input type="checkbox" id="wsave"> ボタンとしても保存（家族で共有）</label>
+  <button class="btn" onclick="sendWord()">出す</button>
+  <button class="btn sub" onclick="clearWord()">ひとことを消す</button>
+  <button class="btn sub" onclick="wclose()">閉じる</button>
+</div></div>
 <div class="modal" id="modal"><div class="sheet">
   <h3>家族の設定</h3>
   <p>人数・呼び名・絵は自由に変えられます。</p>
@@ -237,7 +289,7 @@ function render(){
    <div class="nm">${av(m,'background:#fff')}${m.n}${m.id===S.me?'<span class="me-tag">自分</span>':''}</div>
    ${mealBox(s)}${s.back?`<span class="pill blue">🕖 ${s.back}</span>`:''}${s.notes.map(n=>`<span class="pill">${n}</span>`).join('')}${s.word?`<div class="word">💬 ${esc(s.word)}</div>`:''}</div>`}).join('')+
    `</div><div class="mini" style="margin-top:12px">🍽 今夜の夕飯：<b>${ms.y}人分</b>${ms.no.length?'（'+ms.no.map(m=>m.n).join('・')+' いらない）':''}${ms.un.length?' / 未回答 '+ms.un.map(m=>m.n).join('・'):''}</div></div>
-   <div class="dock"><div class="lbl">ワンタップで家族に伝える（${M(S.me).n}として・ボタンは家族で共有）</div><div class="dockrow">${pbtns()}<button class="pbtn plus" onclick="openAdd()"><span class="e">＋</span>ボタンを作る</button></div><div class="wordrow"><input id="word" placeholder="ひとこと（カードに出ます）" value="${esc(S.st[S.me].word||'')}"><button onclick="setWord()">出す</button><button onclick="wordToBtn()" style="background:#efeae2;color:var(--ink);font-size:12px;padding:0 10px">ボタンに<br>する</button></div></div>`;
+   <div class="dock"><div class="lbl">ワンタップで家族に伝える（${M(S.me).n}として・ボタンは家族で共有）</div><div class="dockrow">${pbtns()}<button class="pbtn" onclick="openWord()"><span class="e">💬</span>ひとこと</button><button class="pbtn plus" onclick="openAdd()"><span class="e">＋</span>ボタンを作る</button></div></div>`;
  }else if(S.plan==='B'){
   h=head('家族の連絡帳')+`<div class="scroll"><div class="summary"><div class="t">今夜の夕飯 ${ms.y}人分 ・ 帰りが遅い人</div><div class="sumrow">`+
    S.members.map(m=>{const s=S.st[m.id];return `<span class="chip ${s.meal===false?'ng':''}">${av(m)}${s.meal===false?'いらない':s.meal===null?'？':'いる'}${s.back?' · '+s.back:''}</span>`}).join('')+
@@ -259,6 +311,18 @@ function render(){
  ph.innerHTML=h+'<div class="toast" id="toast"></div><div class="notif" id="notif"></div>';
 }
 function tab(t){S.tab=t;save();render()}
+function openWord(){
+ document.getElementById('wtext').value=S.st[S.me].word||'';
+ const r=[...new Set(S.feed.filter(f=>f.x.startsWith('💬 ')).map(f=>f.x.slice(3)).reverse())].slice(0,6);
+ document.getElementById('wrecent').innerHTML=r.map(x=>`<button onclick="document.getElementById('wtext').value=this.textContent">${esc(x)}</button>`).join('');
+ document.getElementById('wsave').checked=false;
+ document.getElementById('wmodal').style.display='flex';
+}
+function wclose(){document.getElementById('wmodal').style.display='none'}
+function sendWord(){const v=document.getElementById('wtext').value.trim();if(!v)return;S.st[S.me].word=v;S.feed.push({w:S.me,t:now(),x:'💬 '+v});if(document.getElementById('wsave').checked)S.presets.push({e:'💬',l:v,k:'note',n:0});wclose();save();render();toast('ひとことを出しました')}
+function clearWord(){S.st[S.me].word='';wclose();save();render();toast('ひとことを消しました')}
+function setTheme(th){S.theme=th;document.body.className='t-'+th;document.querySelectorAll('.themes button').forEach(b=>b.classList.toggle('on',b.dataset.th===th));save()}
+document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
 function setWord(){const v=document.getElementById('word').value.trim();S.st[S.me].word=v;if(v)S.feed.push({w:S.me,t:now(),x:'💬 '+v});save();render();toast(v?'ひとことを出しました':'ひとことを消しました')}
 function resetDay(){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.feed=[];S.day=dayKey();save();render();toast('朝 4 時：全員を未回答に戻しました')}
 function remind(){const un=S.members.filter(m=>S.st[m.id].meal===null);const n=document.getElementById('notif');
@@ -280,6 +344,7 @@ document.getElementById('closeM').onclick=()=>document.getElementById('modal').s
 document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{S.plan=b.dataset.plan;save();render()});
 document.getElementById('meSel').onchange=e=>{S.me=e.target.value;save();render()};
 if(S.day!==dayKey()){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.feed=[];S.day=dayKey();save()}
+setTheme(S.theme||'warm');
 render();
 </script>
 </body>
