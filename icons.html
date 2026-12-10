@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アイコンと名前の案</title>
+<style>
+  body { font-family: -apple-system, "Hiragino Sans", sans-serif; margin: 0; padding: 28px 20px 60px; background: #f2f2f7; color: #1c1c1e; }
+  h1 { font-size: 1.4em; margin: 0 0 4px; } p.lead { color: #666; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; max-width: 1100px; }
+  .card { background: #fff; border-radius: 22px; padding: 22px 18px 18px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .icon { width: 128px; height: 128px; border-radius: 28px; overflow: hidden; margin: 0 auto 14px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .icon svg { width: 100%; height: 100%; display: block; }
+  .name { font-size: 1.35em; font-weight: 800; letter-spacing: .01em; }
+  .ja { color: #888; font-size: .85em; margin-top: 2px; }
+  .why { font-size: .88em; color: #444; margin-top: 10px; line-height: 1.6; }
+  .home { display: flex; gap: 14px; justify-content: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee; }
+  .home figure { margin: 0; font-size: 11px; color: #555; }
+  .home .mini { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; margin: 0 auto 4px; }
+  .home .dark { background: #111; padding: 6px; border-radius: 12px; color: #ddd; }
+  .num { display: inline-block; background: #1c1c1e; color: #fff; border-radius: 99px; font-size: 12px; font-weight: 700; padding: 1px 9px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<h1>アプリ名とアイコンの案（英語の名前）</h1>
+<p class="lead">名前とアイコンは組み合わせ自由です。ホーム画面の下に出る名前も、この英語名になります。</p>
+<div class="grid" id="grid"></div>
+<script>
+const icons = [
+  { n: 1, name: "Hearth", ja: "ハース（暖炉・家庭のまんなか）", why: "家族が集まる場所の意味。短くて覚えやすい。",
+    svg: `<defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A5A"/><stop offset="1" stop-color="#E0532F"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#h1)"/>
+    <path d="M50 20 L80 44 V78 a5 5 0 0 1 -5 5 H25 a5 5 0 0 1 -5 -5 V44 Z" fill="#FFF6EC"/>
+    <path d="M50 46 C58 54 62 60 62 66 a12 12 0 0 1 -24 0 c0-5 3-9 6-12 c0 5 3 7 5 7 c-2-5 0-10 1-15 Z" fill="#F0662F"/>
+    <path d="M50 62 c4 3 5 5 5 7 a5 5 0 0 1 -10 0 c0-2 2-5 5-7Z" fill="#FFC24B"/>` },
+  { n: 2, name: "HomeTonight", ja: "ホーム・トゥナイト", why: "「今夜、家にいる？」がそのまま名前。夕飯と帰りの内容に合う。",
+    svg: `<defs><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A78"/><stop offset="1" stop-color="#4C5FB8"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#h2)"/>
+    <circle cx="74" cy="24" r="10" fill="#FFE08A"/><circle cx="79" cy="20" r="9" fill="#33438A"/>
+    <circle cx="22" cy="20" r="1.6" fill="#fff"/><circle cx="34" cy="13" r="1.2" fill="#fff"/><circle cx="58" cy="15" r="1.3" fill="#fff"/>
+    <path d="M50 34 L78 56 V84 H22 V56 Z" fill="#F4F1FF"/>
+    <rect x="31" y="58" width="15" height="13" rx="2" fill="#FFC94D"/><rect x="54" y="58" width="15" height="13" rx="2" fill="#FFC94D"/>
+    <rect x="44" y="72" width="12" height="12" rx="2" fill="#4C5FB8"/>` },
+  { n: 3, name: "Who's Home", ja: "フーズ・ホーム（だれが家にいる？）", why: "家族の顔が並ぶ画面そのもの。何のアプリかすぐ分かる。",
+    svg: `<rect width="100" height="100" fill="#22A06B"/>
+    <path d="M50 16 L84 42 V82 a5 5 0 0 1 -5 5 H21 a5 5 0 0 1 -5 -5 V42 Z" fill="#fff"/>
+    <circle cx="38" cy="52" r="9" fill="#3D7BF0"/><circle cx="62" cy="52" r="9" fill="#F06A8A"/>
+    <circle cx="38" cy="74" r="9" fill="#F2B84B"/><circle cx="62" cy="74" r="9" fill="#22A06B" stroke="#22A06B" stroke-dasharray="3 2.4" fill-opacity="0" stroke-width="3"/>` },
+  { n: 4, name: "Supper?", ja: "サパー？（夕飯いる？）", why: "いちばん使う「夕飯いる？」を一言で。はてなが目を引く。",
+    svg: `<rect width="100" height="100" fill="#FFF3E2"/>
+    <path d="M20 54 h60 a30 30 0 0 1 -60 0 Z" fill="#E0663A"/>
+    <rect x="16" y="50" width="68" height="6" rx="3" fill="#C24E25"/>
+    <path d="M42 22 a9 9 0 1 1 13 8 c-3 2 -4 3 -4 7" stroke="#E0663A" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="51" cy="45" r="0" fill="#E0663A"/>
+    <path d="M32 40 q4-6 0-10 M68 40 q4-6 0-10" stroke="#F2B84B" stroke-width="3.5" fill="none" stroke-linecap="round"/>` },
+  { n: 5, name: "Nestly", ja: "ネストリー（巣・おうち）", why: "家族を巣にたとえた、やわらかい響き。",
+    svg: `<defs><linearGradient id="h5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED3C4"/><stop offset="1" stop-color="#5FAF9A"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#h5)"/>
+    <ellipse cx="36" cy="52" rx="8" ry="11" fill="#FFF8EC"/><ellipse cx="50" cy="48" rx="8" ry="11" fill="#FFE1A8"/>
+    <ellipse cx="64" cy="52" rx="8" ry="11" fill="#FFC9C2"/>
+    <path d="M16 56 q34 34 68 0 q-6 22 -34 24 q-28 -2 -34 -24Z" fill="#8A5A3B"/>
+    <path d="M20 60 q30 18 60 0 M24 68 q26 12 52 0" stroke="#B07A52" stroke-width="2.5" fill="none" stroke-linecap="round"/>` },
+  { n: 6, name: "Tadaima", ja: "タダイマ（ただいま）", why: "日本語の響きが英語圏では新鮮。ただし同じ名前の別アプリあり（学童の送迎）。",
+    svg: `<rect width="100" height="100" fill="#1F2937"/>
+    <path d="M24 80 V40 a4 4 0 0 1 4 -4 H72 a4 4 0 0 1 4 4 V80" fill="none" stroke="#F8D57E" stroke-width="5"/>
+    <path d="M38 80 V48 H62 V80" fill="#F8D57E"/>
+    <circle cx="57" cy="65" r="2.6" fill="#1F2937"/>
+    <path d="M30 26 h40" stroke="#F8D57E" stroke-width="5" stroke-linecap="round"/>` },
+];
+const g = document.getElementById("grid");
+for (const i of icons) {
+  const svg = `<svg viewBox="0 0 100 100">${i.svg.replaceAll('id="h', `id="i${i.n}h`).replaceAll('url(#h', `url(#i${i.n}h`)}</svg>`;
+  g.insertAdjacentHTML("beforeend", `<div class="card"><span class="num">案 ${i.n}</span>
+    <div class="icon">${svg}</div><div class="name">${i.name}</div><div class="ja">${i.ja}</div><div class="why">${i.why}</div>
+    <div class="home"><figure><div class="mini">${svg}</div>${i.name.length > 11 ? i.name.slice(0, 10) + "…" : i.name}</figure>
+    <figure class="dark"><div class="mini">${svg}</div>${i.name.length > 11 ? i.name.slice(0, 10) + "…" : i.name}</figure></div></div>`);
+}
+</script>
+</body>
+</html>
