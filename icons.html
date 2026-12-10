@@ -22,54 +22,36 @@
 </style>
 </head>
 <body>
-<h1>HomeSoon のアイコンの案</h1>
+<h1>HomeSoon のアイコン：案 5（吹き出しの家）の配色</h1>
 <p class="lead">名前は HomeSoon に決定（2026-12-11）。下はホーム画面での見え方（明るい・暗い）。</p>
 <div class="grid" id="grid"></div>
 <script>
+const bubble = (bg, fill, dot, extra = "") => `${extra}<rect width="100" height="100" fill="${bg}"/>
+    <path d="M50 16 L82 40 V68 a6 6 0 0 1 -6 6 H42 L28 86 V74 H24 a6 6 0 0 1 -6 -6 V40 Z" fill="${fill}"/>
+    <circle cx="36" cy="54" r="5" fill="${dot}"/><circle cx="50" cy="54" r="5" fill="${dot}"/><circle cx="64" cy="54" r="5" fill="${dot}"/>`;
+const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
 const icons = [
-  { n: 1, name: "HomeSoon", ja: "家の明かり", why: "窓に明かりがついた家。「もうすぐ帰る」家の、あたたかい夕方の色。",
-    svg: `<defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB067"/><stop offset="1" stop-color="#F0703C"/></linearGradient></defs>
-    <rect width="100" height="100" fill="url(#h1)"/>
-    <path d="M50 20 L82 46 V80 a5 5 0 0 1 -5 5 H23 a5 5 0 0 1 -5 -5 V46 Z" fill="#FFF7EE"/>
-    <rect x="30" y="52" width="16" height="14" rx="3" fill="#FFC64A"/><rect x="54" y="52" width="16" height="14" rx="3" fill="#FFC64A"/>
-    <rect x="43" y="69" width="14" height="16" rx="3" fill="#F0703C"/>` },
-  { n: 2, name: "HomeSoon", ja: "家と時計", why: "家の中に時計の針。「帰りの時刻」と「もうすぐ」を一つの形で。",
-    svg: `<rect width="100" height="100" fill="#2F6FED"/>
-    <path d="M50 18 L84 46 V80 a5 5 0 0 1 -5 5 H21 a5 5 0 0 1 -5 -5 V46 Z" fill="#fff"/>
-    <circle cx="50" cy="61" r="16" fill="none" stroke="#2F6FED" stroke-width="5"/>
-    <path d="M50 61 V51 M50 61 L58 66" stroke="#2F6FED" stroke-width="5" stroke-linecap="round"/>` },
-  { n: 3, name: "HomeSoon", ja: "家へ続く道", why: "道の先に家。家族が帰ってくる途中のイメージ。",
-    svg: `<defs><linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD3A8"/><stop offset="1" stop-color="#2FA36B"/></linearGradient></defs>
-    <rect width="100" height="100" fill="url(#h3)"/>
-    <path d="M44 100 C44 80 58 72 52 58 L56 58 C64 72 54 82 62 100 Z" fill="#FFF7E6"/>
-    <path d="M50 18 L70 34 V54 H30 V34 Z" fill="#fff"/>
-    <rect x="45" y="42" width="10" height="12" rx="2" fill="#2FA36B"/>
-    <circle cx="74" cy="22" r="6" fill="#FFE08A"/>` },
-  { n: 4, name: "HomeSoon", ja: "家族の丸と家", why: "家の中に家族の色の丸。アプリの画面と同じ形で、何のアプリかすぐ分かる。",
-    svg: `<rect width="100" height="100" fill="#FFF4E6"/>
-    <path d="M50 14 L86 42 V82 a6 6 0 0 1 -6 6 H20 a6 6 0 0 1 -6 -6 V42 Z" fill="#F0703C"/>
-    <circle cx="37" cy="52" r="9" fill="#fff"/><circle cx="63" cy="52" r="9" fill="#FFD166"/>
-    <circle cx="37" cy="74" r="9" fill="#8FD3FF"/>
-    <circle cx="63" cy="74" r="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>` },
-  { n: 5, name: "HomeSoon", ja: "吹き出しの家", why: "家の形の吹き出し。「伝える」アプリだと分かる。",
-    svg: `<rect width="100" height="100" fill="#1E2A44"/>
-    <path d="M50 16 L82 40 V68 a6 6 0 0 1 -6 6 H42 L28 86 V74 H24 a6 6 0 0 1 -6 -6 V40 Z" fill="#FFB067"/>
-    <circle cx="36" cy="54" r="5" fill="#1E2A44"/><circle cx="50" cy="54" r="5" fill="#1E2A44"/><circle cx="64" cy="54" r="5" fill="#1E2A44"/>` },
-  { n: 6, name: "HomeSoon", ja: "夕焼けと家", why: "沈む夕日と家のシルエット。夕方に開くアプリらしい、落ち着いた大人っぽさ。",
-    svg: `<defs><linearGradient id="h6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset=".6" stop-color="#FFC48A"/><stop offset="1" stop-color="#FFE3B8"/></linearGradient></defs>
-    <rect width="100" height="100" fill="url(#h6)"/>
-    <circle cx="50" cy="62" r="22" fill="#FFF3D6"/>
-    <path d="M0 78 H100 V100 H0 Z" fill="#3B2A4A"/>
-    <path d="M38 78 V62 L50 52 L62 62 V78 Z" fill="#3B2A4A"/>
-    <rect x="46" y="66" width="8" height="8" rx="1.5" fill="#FFC64A"/>` },
+  { n: "5", ja: "もとの案：紺 × オレンジ", why: "夜の家に、あたたかい吹き出し。", svg: bubble("#1E2A44", "#FFB067", "#1E2A44") },
+  { n: "5-A", ja: "白 × オレンジ", why: "明るく軽い。ホーム画面で目立つ。", svg: bubble("#FFFFFF", "#F0703C", "#FFFFFF") },
+  { n: "5-B", ja: "オレンジ × 白", why: "夕方の色を地にして、吹き出しは白。いちばん元気。", svg: bubble("url(#g5b)", "#FFFFFF", "#F0703C", grad("g5b", "#FFB067", "#F0703C")) },
+  { n: "5-C", ja: "緑 × クリーム", why: "やさしい家庭的な色。LINE っぽさに近いので注意。", svg: bubble("url(#g5c)", "#FFF7E6", "#2FA36B", grad("g5c", "#6FD3A0", "#2FA36B")) },
+  { n: "5-D", ja: "青 × 白", why: "iPhone の純正アプリのような、すっきりした色。", svg: bubble("url(#g5d)", "#FFFFFF", "#2F6FED", grad("g5d", "#5B9BFF", "#2F6FED")) },
+  { n: "5-E", ja: "テラコッタ × 生成り", why: "絵本のデザインと同じ、くすんだ大人っぽい色。", svg: bubble("#C8624B", "#FBF3E6", "#C8624B") },
+  { n: "5-F", ja: "黒 × 黄色", why: "夜の窓の明かり。コントラストが強く、遠くからも分かる。", svg: bubble("#111114", "#FFD166", "#111114") },
+  { n: "5-G", ja: "ピンク × 白", why: "やわらかく、かわいい。", svg: bubble("url(#g5g)", "#FFFFFF", "#F06A8A", grad("g5g", "#FFA3B5", "#F06A8A")) },
+  { n: "5-H", ja: "紺 × 家族の 3 色", why: "点を家族の色（青・ピンク・黄）に。アプリの中と同じ色。", svg: `<rect width="100" height="100" fill="#1E2A44"/>
+    <path d="M50 16 L82 40 V68 a6 6 0 0 1 -6 6 H42 L28 86 V74 H24 a6 6 0 0 1 -6 -6 V40 Z" fill="#FFFFFF"/>
+    <circle cx="36" cy="54" r="5.5" fill="#3D7BF0"/><circle cx="50" cy="54" r="5.5" fill="#F06A8A"/><circle cx="64" cy="54" r="5.5" fill="#F2B84B"/>` },
+  { n: "5-I", ja: "夕焼けグラデーション × 白", why: "地を夕焼けの色に。名前の「もうすぐ帰る」夕方らしさ。", svg: bubble("url(#g5i)", "#FFFFFF", "#E8615A", grad("g5i", "#FFB36B", "#E8615A")) },
+  { n: "5-J", ja: "ミント × 紺", why: "さわやかで、ほかのアプリと色がかぶりにくい。", svg: bubble("#BDEBD9", "#1E2A44", "#BDEBD9") },
 ];
 const g = document.getElementById("grid");
 for (const i of icons) {
   const svg = `<svg viewBox="0 0 100 100">${i.svg.replaceAll('id="h', `id="i${i.n}h`).replaceAll('url(#h', `url(#i${i.n}h`)}</svg>`;
   g.insertAdjacentHTML("beforeend", `<div class="card"><span class="num">案 ${i.n}</span>
     <div class="icon">${svg}</div><div class="name">${i.ja}</div><div class="why">${i.why}</div>
-    <div class="home"><figure><div class="mini">${svg}</div>${i.name.length > 11 ? i.name.slice(0, 10) + "…" : i.name}</figure>
-    <figure class="dark"><div class="mini">${svg}</div>${i.name.length > 11 ? i.name.slice(0, 10) + "…" : i.name}</figure></div></div>`);
+    <div class="home"><figure><div class="mini">${svg}</div>HomeSoon</figure>
+    <figure class="dark"><div class="mini">${svg}</div>HomeSoon</figure></div></div>`);
 }
 </script>
 </body>
