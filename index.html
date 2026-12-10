@@ -45,7 +45,10 @@ header.top h1{font-size:15px;margin:0 0 8px;font-weight:600}
 .meal.y{background:#e1f2e8;color:var(--ok)}.meal.n{background:#fbe3dd;color:var(--ng)}.meal.u{background:#f1eee9;color:var(--sub)}
 .dock{background:var(--card);border-top:1px solid var(--line);padding:10px 10px 18px}
 .dock .lbl{font-size:11px;color:var(--sub);margin:0 4px 6px}
-.dockrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.dockrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dockrow .pbtn{min-width:0;padding:7px 2px;font-size:11.5px;line-height:1.25}
+.dockrow .pbtn .e{font-size:22px}
+.pbtn.plus{background:#fff;border:2px dashed var(--line);color:var(--sub)}
 .pbtn{flex:none;border:0;border-radius:14px;background:#f4efe8;padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink);min-width:74px}
 .pbtn .e{display:block;font-size:24px;margin-bottom:2px}
 .pbtn:active{transform:scale(.95);background:#ffe3cf}
@@ -234,7 +237,7 @@ function render(){
    <div class="nm">${av(m,'background:#fff')}${m.n}${m.id===S.me?'<span class="me-tag">自分</span>':''}</div>
    ${mealBox(s)}${s.back?`<span class="pill blue">🕖 ${s.back}</span>`:''}${s.notes.map(n=>`<span class="pill">${n}</span>`).join('')}${s.word?`<div class="word">💬 ${esc(s.word)}</div>`:''}</div>`}).join('')+
    `</div><div class="mini" style="margin-top:12px">🍽 今夜の夕飯：<b>${ms.y}人分</b>${ms.no.length?'（'+ms.no.map(m=>m.n).join('・')+' いらない）':''}${ms.un.length?' / 未回答 '+ms.un.map(m=>m.n).join('・'):''}</div></div>
-   <div class="dock"><div class="lbl">ワンタップで家族に伝える（${M(S.me).n}として）</div><div class="dockrow">${pbtns()}</div><div class="wordrow"><input id="word" placeholder="ひとこと（カードに出ます）" value="${esc(S.st[S.me].word||'')}"><button onclick="setWord()">出す</button></div></div>`;
+   <div class="dock"><div class="lbl">ワンタップで家族に伝える（${M(S.me).n}として・ボタンは家族で共有）</div><div class="dockrow">${pbtns()}<button class="pbtn plus" onclick="openAdd()"><span class="e">＋</span>ボタンを作る</button></div><div class="wordrow"><input id="word" placeholder="ひとこと（カードに出ます）" value="${esc(S.st[S.me].word||'')}"><button onclick="setWord()">出す</button><button onclick="wordToBtn()" style="background:#efeae2;color:var(--ink);font-size:12px;padding:0 10px">ボタンに<br>する</button></div></div>`;
  }else if(S.plan==='B'){
   h=head('家族の連絡帳')+`<div class="scroll"><div class="summary"><div class="t">今夜の夕飯 ${ms.y}人分 ・ 帰りが遅い人</div><div class="sumrow">`+
    S.members.map(m=>{const s=S.st[m.id];return `<span class="chip ${s.meal===false?'ng':''}">${av(m)}${s.meal===false?'いらない':s.meal===null?'？':'いる'}${s.back?' · '+s.back:''}</span>`}).join('')+
@@ -264,6 +267,8 @@ function remind(){const un=S.members.filter(m=>S.st[m.id].meal===null);const n=d
 function closeM(){document.getElementById('modal').style.display='none'}
 function sendFree(){const v=document.getElementById('free').value.trim();if(!v)return;S.feed.push({w:S.me,t:now(),x:v});save();render()}
 function openM(){renderP();document.getElementById('modal').style.display='flex'}
+function openAdd(){openM();const l=document.getElementById("nL");l.scrollIntoView({block:"center"});l.focus()}
+function wordToBtn(){const v=document.getElementById("word").value.trim();if(!v){toast("先にひとことを書いてください");return}S.presets.push({e:"💬",l:v,k:"note",n:0});save();render();toast("「"+esc(v)+"」を家族みんなのボタンに追加しました")}
 function renderP(){document.getElementById('mlist').innerHTML=S.members.map((m,i)=>`<div class="prow"><span class="e">${m.e}</span>${m.n}<button class="x" onclick="delM(${i})">削除</button></div>`).join('');
  document.getElementById('plist').innerHTML=S.presets.map((p,i)=>`<div class="prow"><span class="e">${p.e}</span>${p.l}${p.n?' 🔔':''}<span class="pill" style="margin-left:6px">${{'meal-no':'夕飯✕','meal-yes':'夕飯◯',back:'帰り',note:'予定'}[p.k]}</span><button class="x" onclick="delP(${i})">削除</button></div>`).join('')}
 function delM(i){if(S.members.length<=1)return;const id=S.members[i].id;S.members.splice(i,1);if(S.me===id)S.me=S.members[0].id;save();renderP();render()}
