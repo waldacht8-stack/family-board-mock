@@ -24,6 +24,10 @@ header.top h1{font-size:15px;margin:0 0 8px;font-weight:600}
 .bar .date{color:var(--sub);font-size:13px}
 .gear{border:0;background:none;font-size:20px}
 .scroll{flex:1;overflow:auto;padding:0 12px 12px}
+.word{font-size:13px;background:#fff7e6;border-radius:10px;padding:6px 8px;margin-top:6px;line-height:1.4}
+.wordrow{display:flex;gap:6px;margin-top:8px}.wordrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:15px}.wordrow button{border:0;background:var(--accent);color:#fff;border-radius:99px;padding:0 14px;font-weight:700}
+.notif{position:absolute;left:8px;right:8px;top:8px;background:rgba(250,250,250,.97);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:13px;display:none;z-index:6}
+.notif b{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#2b2a28;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;display:none;white-space:nowrap;z-index:5}
 .toast button{margin-left:10px;background:none;border:0;color:#ffb37f;font-weight:700;font-size:14px}
 .av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none}
@@ -104,7 +108,7 @@ table.fam td:first-child{text-align:left;padding-left:10px;white-space:nowrap}
 <header class="top">
   <h1>family-board モック — 画面構成 3 案</h1>
   <div class="switch">
-    <button data-plan="A" class="on">案A<small>家族カード＋下にボタン</small></button>
+    <button data-plan="A" class="on">案A ★<small>家族カード＋下にボタン</small></button>
     <button data-plan="B">案B<small>連絡帳（チャット）</small></button>
     <button data-plan="C">案C<small>大ボタン＋家族表</small></button>
   </div>
@@ -134,6 +138,10 @@ table.fam td:first-child{text-align:left;padding-left:10px;white-space:nowrap}
     <label class="full" style="font-size:14px"><input type="checkbox" id="nN" checked> 押したら家族に通知する 🔔</label>
     <button class="btn full" id="addBtn">ボタンを追加</button>
   </div>
+  <h3 style="margin-top:18px">動きを試す</h3>
+  <p>本番では自動で起きることを、ここで再現します。</p>
+  <button class="btn sub" onclick="closeM();resetDay()">🌅 朝 4 時：全員を「未回答」に戻す</button>
+  <button class="btn sub" onclick="closeM();remind()">🔔 夕方：夕飯が未回答の人に通知</button>
   <button class="btn sub" id="closeM">閉じる</button>
   <div class="note">本番では、送った人・内容・時刻が家族全員の画面に出ます</div>
 </div></div>
@@ -158,15 +166,18 @@ const DEFAULT_MEMBERS=[
 const init=()=>({
  me:"m",plan:"A",tab:"home",members:DEFAULT_MEMBERS.slice(),
  presets:DEFAULT_PRESETS.slice(),
- st:{p:{meal:false,back:'22時ごろ',notes:['飲み会']},m:{meal:true,back:'',notes:['パート 9-15時']},k1:{meal:null,back:'',notes:['部活']},k2:{meal:true,back:'17時',notes:['ピアノ 16時']}},
+ st:{p:{meal:false,back:'22時ごろ',notes:['飲み会']},m:{meal:true,back:'',notes:['パート 9-15時'],word:'牛乳を買ってきてくれる人いる？'},k1:{meal:null,back:'',notes:['部活']},k2:{meal:true,back:'17時',notes:['ピアノ 16時']}},
  feed:[
   {w:'p',t:'07:42',x:'🙅 夕飯いらない'},
   {w:'p',t:'07:42',x:'🍻 飲み会、22時ごろ'},
   {w:'k2',t:'07:55',x:'🎹 ピアノ 16時'},
   {w:'m',t:'08:10',x:'👌 了解'},
  ]});
-let S;try{S=JSON.parse(localStorage.getItem('fb-mock2'))||init()}catch(e){S=init()}
-const save=()=>localStorage.setItem('fb-mock2',JSON.stringify(S));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dayKey=()=>new Date(Date.now()-4*3600e3).toDateString();
+let S;try{S=JSON.parse(localStorage.getItem('fb-mock3'))||init()}catch(e){S=init()}
+if(!S.day)S.day=dayKey();
+const save=()=>localStorage.setItem('fb-mock3',JSON.stringify(S));
 const M=id=>S.members.find(m=>m.id===id);
 const now=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 const today=()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）'};
@@ -221,9 +232,9 @@ function render(){
  if(S.plan==='A'){
   h=head('きょうの家族')+`<div class="scroll"><div class="gridA">`+S.members.map(m=>{const s=S.st[m.id];return `<div class="cardA ${m.id===S.me?'me':''}" style="background:linear-gradient(${m.c} 0 44px,#fff 44px)">
    <div class="nm">${av(m,'background:#fff')}${m.n}${m.id===S.me?'<span class="me-tag">自分</span>':''}</div>
-   ${mealBox(s)}${s.back?`<span class="pill blue">🕖 ${s.back}</span>`:''}${s.notes.map(n=>`<span class="pill">${n}</span>`).join('')}</div>`}).join('')+
+   ${mealBox(s)}${s.back?`<span class="pill blue">🕖 ${s.back}</span>`:''}${s.notes.map(n=>`<span class="pill">${n}</span>`).join('')}${s.word?`<div class="word">💬 ${esc(s.word)}</div>`:''}</div>`}).join('')+
    `</div><div class="mini" style="margin-top:12px">🍽 今夜の夕飯：<b>${ms.y}人分</b>${ms.no.length?'（'+ms.no.map(m=>m.n).join('・')+' いらない）':''}${ms.un.length?' / 未回答 '+ms.un.map(m=>m.n).join('・'):''}</div></div>
-   <div class="dock"><div class="lbl">ワンタップで家族に伝える（${M(S.me).n}として）</div><div class="dockrow">${pbtns()}</div></div>`;
+   <div class="dock"><div class="lbl">ワンタップで家族に伝える（${M(S.me).n}として）</div><div class="dockrow">${pbtns()}</div><div class="wordrow"><input id="word" placeholder="ひとこと（カードに出ます）" value="${esc(S.st[S.me].word||'')}"><button onclick="setWord()">出す</button></div></div>`;
  }else if(S.plan==='B'){
   h=head('家族の連絡帳')+`<div class="scroll"><div class="summary"><div class="t">今夜の夕飯 ${ms.y}人分 ・ 帰りが遅い人</div><div class="sumrow">`+
    S.members.map(m=>{const s=S.st[m.id];return `<span class="chip ${s.meal===false?'ng':''}">${av(m)}${s.meal===false?'いらない':s.meal===null?'？':'いる'}${s.back?' · '+s.back:''}</span>`}).join('')+
@@ -242,9 +253,15 @@ function render(){
   }
   h+=`<div class="tabs"><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span class="e">👆</span>ボタン</button><button class="${S.tab==='fam'?'on':''}" onclick="tab('fam')"><span class="e">👨‍👩‍👧‍👦</span>家族</button></div>`;
  }
- ph.innerHTML=h+'<div class="toast" id="toast"></div>';
+ ph.innerHTML=h+'<div class="toast" id="toast"></div><div class="notif" id="notif"></div>';
 }
 function tab(t){S.tab=t;save();render()}
+function setWord(){const v=document.getElementById('word').value.trim();S.st[S.me].word=v;if(v)S.feed.push({w:S.me,t:now(),x:'💬 '+v});save();render();toast(v?'ひとことを出しました':'ひとことを消しました')}
+function resetDay(){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.feed=[];S.day=dayKey();save();render();toast('朝 4 時：全員を未回答に戻しました')}
+function remind(){const un=S.members.filter(m=>S.st[m.id].meal===null);const n=document.getElementById('notif');
+ n.innerHTML=un.length?`<b>family-board ・ 17:00</b>🍽 夕飯の回答がまだです（${un.map(m=>esc(m.n)).join('・')} に届きます）`:'<b>family-board ・ 17:00</b>全員回答済みなので通知は出ません';
+ n.style.display='block';setTimeout(()=>n.style.display='none',4000)}
+function closeM(){document.getElementById('modal').style.display='none'}
 function sendFree(){const v=document.getElementById('free').value.trim();if(!v)return;S.feed.push({w:S.me,t:now(),x:v});save();render()}
 function openM(){renderP();document.getElementById('modal').style.display='flex'}
 function renderP(){document.getElementById('mlist').innerHTML=S.members.map((m,i)=>`<div class="prow"><span class="e">${m.e}</span>${m.n}<button class="x" onclick="delM(${i})">削除</button></div>`).join('');
@@ -257,6 +274,7 @@ document.getElementById('addBtn').onclick=()=>{const l=document.getElementById('
 document.getElementById('closeM').onclick=()=>document.getElementById('modal').style.display='none';
 document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{S.plan=b.dataset.plan;save();render()});
 document.getElementById('meSel').onchange=e=>{S.me=e.target.value;save();render()};
+if(S.day!==dayKey()){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.feed=[];S.day=dayKey();save()}
 render();
 </script>
 </body>
