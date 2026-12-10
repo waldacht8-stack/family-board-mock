@@ -146,6 +146,62 @@ body.t-dark .meal.y{background:#0f2e1a}body.t-dark .meal.n{background:#3a1512}bo
 body.t-dark .word{background:#2c2c2e}
 body.t-dark .mini,body.t-dark .sheet{background:#1c1c1e;color:var(--ink)}
 body.t-dark .av{filter:saturate(.7) brightness(.8)}
+/* 新しい案 */
+.themes{flex-wrap:wrap}.themes button{flex:1 0 22%}
+.themes button.big{flex:1 0 100%;background:#5a5752}.themes button.big.on{background:#ffd27a;color:#2b2a28}
+/* やさしい（パステル・丸文字） */
+body.t-soft{--bg:#fdf6f9;--card:#fff;--ink:#4a3f55;--sub:#9b8fa8;--line:#f0e4ee;--accent:#b98be0;--ok:#5bb98c;--ng:#f07a8a;--blue:#7aa7e8}
+body.t-soft,body.t-soft button,body.t-soft input{font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Zen Maru Gothic",-apple-system,sans-serif}
+body.t-soft .cardA{border-radius:26px;box-shadow:0 6px 18px rgba(185,139,224,.15)}
+body.t-soft .pbtn{border-radius:22px;background:#f6eefb}
+body.t-soft .meal{border-radius:999px}
+body.t-soft .dock{border-radius:26px 26px 0 0;box-shadow:0 -6px 18px rgba(185,139,224,.12);border:0}
+/* ミニマル（白黒） */
+body.t-mono{--bg:#fff;--card:#fff;--ink:#111;--sub:#888;--line:#e6e6e6;--accent:#111;--ok:#1a7f37;--ng:#cf222e;--blue:#111}
+body.t-mono .cardA{border:1px solid #e6e6e6;border-radius:12px;background:#fff!important}
+body.t-mono .cardA.me{border:2px solid #111}
+body.t-mono .cardA .av{background:#f2f2f2!important;filter:grayscale(1)}
+body.t-mono .meal{background:none!important;padding:0;font-size:14px}
+body.t-mono .meal.y::before{content:"● ";color:var(--ok)}body.t-mono .meal.n::before{content:"● ";color:var(--ng)}body.t-mono .meal.u::before{content:"○ "}
+body.t-mono .meal.y,body.t-mono .meal.n{color:#111}
+body.t-mono .pill{background:none;border:1px solid #e6e6e6}
+body.t-mono .pbtn{background:#fff;border:1px solid #e6e6e6;border-radius:10px}
+body.t-mono .pbtn .e{filter:grayscale(1)}
+body.t-mono .dock{border-top:1px solid #e6e6e6}
+/* ナチュラル（紙と木） */
+body.t-natural{--bg:#efe8dc;--card:#fbf8f2;--ink:#3b3127;--sub:#8b7d6b;--line:#ddd2bf;--accent:#5f7f52;--ok:#5f7f52;--ng:#b5523b;--blue:#4c6e8a}
+body.t-natural .bar h2,body.t-natural .cardA .nm{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+body.t-natural .cardA{border-radius:6px;border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+body.t-natural .cardA.me{border-color:var(--accent)}
+body.t-natural .pbtn{background:#f4eee3;border:1px solid var(--line);border-radius:8px}
+body.t-natural .meal{border-radius:4px}
+body.t-natural .dock{background:#f7f2e8}
+/* 家族のきょう（大きな一覧） */
+body.t-list{--bg:#f6f7fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--accent:#2563eb;--ok:#16a34a;--ng:#dc2626;--blue:#2563eb}
+body.t-list .gridA{grid-template-columns:1fr}
+body.t-list .cardA{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;min-height:0;border-radius:18px;background:#fff!important;border-left:8px solid var(--line)}
+body.t-list .cardA .nm{grid-row:1/4;flex-direction:column;gap:4px;margin:0;font-size:13px}
+body.t-list .cardA .nm .av{width:48px;height:48px;font-size:26px}
+body.t-list .cardA .meal{font-size:16px;margin:0 0 4px}
+body.t-list .cardA.me{border-left-color:var(--accent)}
+/* 文字を大きく（どのデザインにも重ねられる） */
+body.big .bar h2{font-size:26px}
+body.big .cardA .nm{font-size:18px}
+body.big .meal{font-size:16px;padding:8px 10px}
+body.big .pill{font-size:15px;padding:4px 10px}
+body.big .word{font-size:16px}
+body.big .mini{font-size:16px}
+body.big .dockrow{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+body.big .dockrow .pbtn{font-size:15px!important;padding:12px 2px!important}
+body.big .dockrow .pbtn .e{font-size:30px!important}
+body.big .dock .lbl{font-size:13px}
+/* アイコン・名前 */
+.extra{max-width:420px;margin:0 auto 40px;padding:0 14px;font-size:13px;color:#4a4742}
+.extra h3{font-size:15px;margin:18px 0 8px;color:#2b2a28}
+.icons{display:flex;gap:14px;flex-wrap:wrap}
+.icons figure{margin:0;text-align:center;font-size:12px}
+.icons svg{width:84px;height:84px;border-radius:19px;box-shadow:0 3px 10px rgba(0,0,0,.15);display:block;margin-bottom:6px}
+.names li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -156,12 +212,29 @@ body.t-dark .av{filter:saturate(.7) brightness(.8)}
     <button data-plan="B">案B<small>連絡帳（チャット）</small></button>
     <button data-plan="C">案C<small>大ボタン＋家族表</small></button>
   </div>
-  <div class="themes"><button data-th="warm">あたたか</button><button data-th="ios">iOS 標準</button><button data-th="pop">ポップ</button><button data-th="dark">ダーク</button></div>
+  <div class="themes"><button data-th="warm">あたたか</button><button data-th="ios">iOS 標準</button><button data-th="pop">ポップ</button><button data-th="dark">ダーク</button><button data-th="soft">やさしい</button><button data-th="mono">ミニマル</button><button data-th="natural">ナチュラル</button><button data-th="list">大きな一覧</button><button class="big" id="bigBtn">文字を大きく：オフ</button></div>
   <div class="meta"><span>※データは端末内だけ（送信しません）</span>
     <label>自分＝<select id="meSel"></select></label></div>
 </header>
 <div class="desc" id="desc"></div>
 <div class="phone" id="phone"></div>
+<div class="extra">
+  <h3>アイコンの案</h3>
+  <div class="icons">
+    <figure><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e07a3f"/><g fill="#fff4e8"><rect x="18" y="18" width="30" height="30" rx="7"/><rect x="52" y="18" width="30" height="30" rx="7"/><rect x="18" y="52" width="30" height="30" rx="7"/><rect x="52" y="52" width="30" height="30" rx="7"/></g><circle cx="33" cy="30" r="6" fill="#7aa7e8"/><circle cx="67" cy="30" r="6" fill="#f07a8a"/><circle cx="33" cy="64" r="6" fill="#5bb98c"/><circle cx="67" cy="64" r="6" fill="#f2b84b"/><g fill="#e8d9c8"><rect x="24" y="39" width="18" height="4" rx="2"/><rect x="58" y="39" width="18" height="4" rx="2"/><rect x="24" y="73" width="18" height="4" rx="2"/><rect x="58" y="73" width="18" height="4" rx="2"/></g></svg>A 家族カード</figure>
+    <figure><svg viewBox="0 0 100 100"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37f"/><stop offset="1" stop-color="#e07a3f"/></linearGradient></defs><rect width="100" height="100" fill="url(#g2)"/><path d="M50 18 L82 44 V80 a4 4 0 0 1 -4 4 H22 a4 4 0 0 1 -4 -4 V44 Z" fill="#fff"/><path d="M34 58 h32 a16 16 0 0 1 -32 0 Z" fill="#e07a3f"/><path d="M38 52 q4 -6 0 -10 M50 52 q4 -6 0 -10 M62 52 q4 -6 0 -10" stroke="#f2b84b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>B おうちとごはん</figure>
+    <figure><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#5f7f52"/><path d="M20 26 h60 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 H44 l-14 12 v-12 h-10 a8 8 0 0 1 -8 -8 V34 a8 8 0 0 1 8 -8 Z" fill="#fbf8f2"/><g fill="#5f7f52"><circle cx="36" cy="47" r="5"/><circle cx="52" cy="47" r="5"/><circle cx="68" cy="47" r="5"/></g></svg>C ひとこと</figure>
+  </div>
+  <h3>アプリ名の案</h3>
+  <ul class="names">
+    <li>今：家族ボード by wAld（「家族ボード」は他のアプリが使用中）</li>
+    <li>きょうのうち</li>
+    <li>おうちボード</li>
+    <li>かぞくのきょう</li>
+    <li>ごはんいる？</li>
+  </ul>
+  <p>ホーム画面に出る短い名前は、ストアの名前とは別に「家族ボード」のままにできます。</p>
+</div>
 
 <div class="modal" id="wmodal"><div class="sheet wsheet">
   <h3>💬 ひとこと</h3>
@@ -321,8 +394,9 @@ function openWord(){
 function wclose(){document.getElementById('wmodal').style.display='none'}
 function sendWord(){const v=document.getElementById('wtext').value.trim();if(!v)return;S.st[S.me].word=v;S.feed.push({w:S.me,t:now(),x:'💬 '+v});if(document.getElementById('wsave').checked)S.presets.push({e:'💬',l:v,k:'note',n:0});wclose();save();render();toast('ひとことを出しました')}
 function clearWord(){S.st[S.me].word='';wclose();save();render();toast('ひとことを消しました')}
-function setTheme(th){S.theme=th;document.body.className='t-'+th;document.querySelectorAll('.themes button').forEach(b=>b.classList.toggle('on',b.dataset.th===th));save()}
-document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
+function setTheme(th){S.theme=th;document.body.className='t-'+th+(S.big?' big':'');document.querySelectorAll('.themes button[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===th));const bb=document.getElementById('bigBtn');bb.classList.toggle('on',!!S.big);bb.textContent='文字を大きく：'+(S.big?'オン':'オフ');save()}
+document.querySelectorAll('.themes button[data-th]').forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
+document.getElementById('bigBtn').onclick=()=>{S.big=!S.big;setTheme(S.theme||'warm')};
 function setWord(){const v=document.getElementById('word').value.trim();S.st[S.me].word=v;if(v)S.feed.push({w:S.me,t:now(),x:'💬 '+v});save();render();toast(v?'ひとことを出しました':'ひとことを消しました')}
 function resetDay(){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.feed=[];S.day=dayKey();save();render();toast('朝 4 時：全員を未回答に戻しました')}
 function remind(){const un=S.members.filter(m=>S.st[m.id].meal===null);const n=document.getElementById('notif');
