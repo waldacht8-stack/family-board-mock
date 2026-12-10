@@ -2,101 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>家族ボード モック</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家族ボード デザイン案</title>
 <style>
-:root{--bg:#f3f1ed;--card:#fff;--ink:#1d1b18;--sub:#8a847b;--line:#e7e3dc;--accent:#e2683c;--ok:#2f9e6a;--ng:#d9483b;--wait:#b5afa6;--btn:#f5f2ee;--shadow:rgba(0,0,0,.08)}
-body.dark{--bg:#0f0f10;--card:#1c1c1e;--ink:#f4f2ee;--sub:#9a968f;--line:#2c2c2e;--accent:#ff8a5c;--ok:#3dd68c;--ng:#ff6b5e;--wait:#6b6862;--btn:#2a2a2d;--shadow:rgba(0,0,0,.4)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#d9d5ce;color:var(--ink)}
-body.dark{background:#2a2a2a}
-button{font-family:inherit}
-/* 上の操作（モック用） */
-header.top{position:sticky;top:0;z-index:20;background:#1d1b18;color:#fff;padding:10px 12px}
-header.top h1{font-size:14px;margin:0 0 8px;font-weight:600}
-.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
-.ctrl button{border:0;border-radius:99px;padding:6px 12px;background:#3a3834;color:#ddd;font-size:12px}
-.ctrl button.on{background:var(--accent);color:#fff;font-weight:700}
-.ctrl select{font-size:12px;border-radius:6px;padding:3px 4px}
-.ctrl .sp{flex:1}
-/* 端末 */
-.phone{max-width:390px;margin:14px auto 30px;background:var(--bg);border-radius:40px;height:800px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;position:relative;display:flex;flex-direction:column}
-.scroll{flex:1;overflow:auto;padding:0 16px 16px}
-.head{display:flex;align-items:center;justify-content:space-between;padding:22px 0 12px}
-.head .date{font-size:14px;font-weight:600;color:var(--accent)}
-.head h2{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:.5px}
-.gear{width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--sub);font-size:19px}
-/* 今夜の夕飯 */
-.dinner{background:var(--card);border-radius:22px;padding:16px;display:flex;gap:16px;align-items:center;margin-bottom:14px}
-.dinner .lbl{font-size:13px;font-weight:600;color:var(--sub)}
-.dinner .num{font-size:44px;font-weight:800;line-height:1;font-family:ui-rounded,-apple-system,sans-serif}
-.dinner .num small{font-size:15px;font-weight:700;margin-left:2px}
-.dinner .right{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.bar{display:flex;gap:3px}.bar i{flex:1;height:8px;border-radius:99px}
-.dl{font-size:13px;display:flex;gap:6px;align-items:center}.dl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
-.dl.none{color:var(--sub)}.dl.none::before{display:none}
-/* 家族のカード */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--card);border-radius:22px;padding:14px;min-height:132px;position:relative;display:flex;flex-direction:column;gap:10px}
-.card::before{content:"";position:absolute;top:6px;left:50%;width:28px;height:4px;margin-left:-14px;border-radius:99px;background:var(--mc)}
-.card.me{box-shadow:inset 0 0 0 2px var(--accent)}
-.nm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
-.nm .me{margin-left:auto;font-size:10px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 6px}
-.av{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.meal{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:99px;font-size:14px;font-weight:700;white-space:nowrap}
-.meal i{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;flex:none}
-.meal.y{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}.meal.y i{background:var(--ok)}
-.meal.n{color:var(--ng);background:color-mix(in srgb,var(--ng) 10%,transparent)}.meal.n i{background:var(--ng)}
-.meal.u{color:var(--sub);border:1.5px dashed var(--line)}.meal.u i{background:color-mix(in srgb,var(--wait) 25%,transparent);color:var(--sub)}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:12px;font-weight:500;background:var(--btn);border-radius:99px;padding:4px 8px}
-.word{font-size:13px;line-height:1.45;background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:4px 14px 14px 14px;padding:8px 10px}
-/* 下のボタン */
-.dock{background:var(--card);border-radius:28px 28px 0 0;box-shadow:0 -2px 16px var(--shadow);padding:12px 12px 26px}
-.dock .who{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin:0 4px 8px}
-.dock .who .av{width:20px;height:20px;font-size:11px}
-.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pb{border:0;border-radius:16px;background:var(--btn);color:var(--ink);min-height:62px;padding:6px 2px;font-size:11.5px;font-weight:600;line-height:1.25;transition:transform .1s}
-.pb .e{display:block;font-size:24px;margin-bottom:2px}
-.pb:active{transform:scale(.94)}
-.pb.ac{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
-.pb.plus{background:none;border:1.5px dashed var(--line);color:var(--sub)}
-/* 文字を大きく */
-body.big .head h2{font-size:36px}body.big .head .date{font-size:17px}
-body.big .nm{font-size:20px}body.big .av{width:44px;height:44px;font-size:24px}
-body.big .meal{font-size:17px}body.big .tag{font-size:15px}body.big .word{font-size:16px}
-body.big .dinner .num{font-size:54px}body.big .dl,body.big .dinner .lbl{font-size:16px}
-body.big .row{grid-template-columns:repeat(3,1fr)}
-body.big .pb{font-size:14px;min-height:78px}body.big .pb .e{font-size:30px}
-body.big .dock .who{font-size:14px}
-/* 取り消し・通知 */
-.toast{position:absolute;left:50%;transform:translateX(-50%);background:rgba(29,27,24,.92);color:#fff;padding:11px 16px;border-radius:99px;font-size:14px;display:none;white-space:nowrap;z-index:5}
-.toast b{color:var(--ok);margin-right:6px}
-.toast button{margin-left:10px;background:none;border:0;color:#ffb37f;font-weight:700;font-size:14px}
-.notif{position:absolute;left:10px;right:10px;top:10px;background:rgba(250,250,250,.97);color:#1d1b18;border-radius:20px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:13px;display:none;z-index:6}
-.notif b{display:block;font-size:12px;color:#8a847b;margin-bottom:2px}
-/* シート */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:50}
-.sheet{background:var(--card);color:var(--ink);width:100%;max-width:420px;border-radius:24px 24px 0 0;padding:18px 16px 28px;max-height:85vh;overflow:auto}
-.sheet h3{margin:0 0 4px;font-size:17px}
-.sheet p{margin:0 0 12px;font-size:12px;color:var(--sub)}
-.prow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.prow .e{font-size:22px;width:30px;text-align:center}
-.prow .x{margin-left:auto;border:0;background:var(--btn);color:var(--ink);border-radius:8px;padding:4px 8px}
-.kind{font-size:11px;background:var(--btn);border-radius:99px;padding:2px 7px;margin-left:4px}
-.add{display:grid;grid-template-columns:52px 1fr;gap:6px;margin-top:12px}
-.add input,.add select{border:1px solid var(--line);border-radius:12px;padding:9px;font-size:15px;width:100%;background:var(--bg);color:var(--ink)}
-.add .full{grid-column:1/3}
-.btn{border:0;background:var(--accent);color:#fff;border-radius:14px;padding:12px;font-size:15px;font-weight:700;width:100%}
-.btn.sub{background:var(--btn);color:var(--ink);margin-top:8px}
-.wsheet textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;font-size:16px;min-height:70px;font-family:inherit;background:var(--bg);color:var(--ink)}
-.wsheet .recent{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.wsheet .recent button{border:0;background:var(--btn);color:var(--ink);border-radius:99px;padding:6px 10px;font-size:13px}
-.wsheet label{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0 12px}
-/* アイコン・名前（まだ決めていない） */
-.extra{max-width:420px;margin:0 auto 40px;padding:0 14px;font-size:13px;color:#4a4742}
-body.dark .extra{color:#ccc}
-.extra h3{font-size:15px;margin:18px 0 8px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f2f2f4;color:#1d1d1f}
+header{padding:18px 16px 6px;max-width:1100px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;font-size:13px;color:#6e6e73;line-height:1.6}
+.plan{max-width:1100px;margin:18px auto;padding:0 16px}
+.plan h2{font-size:17px;margin:0 0 2px}
+.plan p{margin:0 0 10px;font-size:13px;color:#6e6e73}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.shots figure{margin:0;flex:none;text-align:center;font-size:12px;color:#6e6e73}
+.shots img{width:240px;border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,.15);display:block;margin-bottom:6px;background:#fff}
+.extra{max-width:1100px;margin:10px auto 40px;padding:0 16px;font-size:13px;color:#4a4742}
+.extra h3{font-size:15px;margin:18px 0 8px;color:#1d1d1f}
 .icons{display:flex;gap:14px;flex-wrap:wrap}
 .icons figure{margin:0;text-align:center;font-size:12px}
 .icons svg{width:84px;height:84px;border-radius:19px;box-shadow:0 3px 10px rgba(0,0,0,.15);display:block;margin-bottom:6px}
@@ -104,16 +24,25 @@ body.dark .extra{color:#ccc}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>家族ボード モック（アプリと同じデザイン）</h1>
-  <div class="ctrl">
-    <button id="darkBtn">暗い画面</button>
-    <button id="bigBtn">文字を大きく</button>
-    <span class="sp"></span>
-    <label>自分＝<select id="meSel"></select></label>
-  </div>
+<header>
+  <h1>家族ボード デザイン案（3 案）</h1>
+  <p>画面の構成は案A で固定（上に今夜の夕飯、家族のカード 2 列、下にワンタップボタン）。見た目だけを 3 通りにしました。<br>どれも iPhone のシミュレーターで撮った実際のアプリの画面です（家族は架空）。明るい・暗いは iPhone の設定に合わせて自動で切り替わります。</p>
 </header>
-<div class="phone" id="phone"></div>
+<section class="plan">
+  <h2>① iPhone</h2>
+  <p>iPhone の純正アプリと同じ部品・色・文字（ヘルスケアやホームに近い）。夕飯は丸い進み具合で「何人が答えたか」を表示。</p>
+  <div class="shots"><figure><img src="shots/iphone-light.png" alt="iPhone 明るい">明るい</figure><figure><img src="shots/iphone-dark.png" alt="iPhone 暗い">暗い</figure><figure><img src="shots/iphone-big.png" alt="iPhone 文字を大きく">文字を大きく</figure></div>
+</section>
+<section class="plan">
+  <h2>② カラフル</h2>
+  <p>家族ごとの色でカードを塗り、夕飯を「いる／いらない／まだ」と大きな文字で。遠くからでも分かる。</p>
+  <div class="shots"><figure><img src="shots/color-light.png" alt="カラフル 明るい">明るい</figure><figure><img src="shots/color-dark.png" alt="カラフル 暗い">暗い</figure></div>
+</section>
+<section class="plan">
+  <h2>③ シンプル</h2>
+  <p>紙と線だけ。色は夕飯の点だけで、落ち着いた見た目。</p>
+  <div class="shots"><figure><img src="shots/simple-light.png" alt="シンプル 明るい">明るい</figure><figure><img src="shots/simple-dark.png" alt="シンプル 暗い">暗い</figure></div>
+</section>
 <div class="extra">
   <h3>アイコンの案（まだ決めていない）</h3>
   <div class="icons">
@@ -128,141 +57,5 @@ body.dark .extra{color:#ccc}
   </ul>
   <p>ホーム画面に出る短い名前は、ストアの名前とは別に「家族ボード」のままにできます。</p>
 </div>
-
-<div class="modal" id="wmodal"><div class="sheet wsheet">
-  <h3>💬 ひとこと</h3>
-  <p>自分のカードに出ます（家族全員に見えます）。</p>
-  <textarea id="wtext" placeholder="例：牛乳買って帰ります"></textarea>
-  <div class="recent" id="wrecent"></div>
-  <label><input type="checkbox" id="wsave"> ボタンとしても保存（家族で共有）</label>
-  <button class="btn" onclick="sendWord()">出す</button>
-  <button class="btn sub" onclick="clearWord()">ひとことを消す</button>
-  <button class="btn sub" onclick="hide('wmodal')">閉じる</button>
-</div></div>
-<div class="modal" id="modal"><div class="sheet">
-  <h3>家族</h3>
-  <p>人数・呼び名・絵は自由に変えられます。</p>
-  <div id="mlist"></div>
-  <div class="add"><input id="mE" placeholder="絵" maxlength="2" value="👵"><input id="mN" placeholder="呼び名（例：おばあちゃん）"><button class="btn full" id="addM">家族を追加</button></div>
-  <h3 style="margin-top:18px">ワンタップボタン</h3>
-  <p>家族で共通のボタンです。追加・削除すると全員のボタンが変わります。</p>
-  <div id="plist"></div>
-  <div class="add">
-    <input id="nE" placeholder="絵" maxlength="2" value="🍙">
-    <input id="nL" placeholder="ボタンの名前（例：お弁当いらない）">
-    <select id="nK" class="full">
-      <option value="meal-no">夕飯 → いらない</option>
-      <option value="meal-yes">夕飯 → いる</option>
-      <option value="back">帰り → 時刻・ひとこと（名前をそのまま表示）</option>
-      <option value="note">予定 → ひとこと（名前をそのまま表示）</option>
-    </select>
-    <label class="full" style="font-size:14px"><input type="checkbox" id="nN" checked> 押したら家族に通知する 🔔</label>
-    <button class="btn full" id="addBtn">ボタンを追加</button>
-  </div>
-  <h3 style="margin-top:18px">動きを試す</h3>
-  <p>本番では自動で起きることを、ここで再現します。</p>
-  <button class="btn sub" onclick="hide('modal');resetDay()">🌅 朝 4 時：全員を「未回答」に戻す</button>
-  <button class="btn sub" onclick="hide('modal');remind()">🔔 夕方：夕飯が未回答の人に通知</button>
-  <button class="btn sub" onclick="hide('modal')">閉じる</button>
-</div></div>
-
-<script>
-const DEFAULT_PRESETS=[
- {e:'🙅',l:'夕飯いらない',k:'meal-no',n:1},{e:'🍚',l:'夕飯いる',k:'meal-yes',n:1},
- {e:'🕖',l:'遅くなる',k:'back',n:1},{e:'🏠',l:'もうすぐ帰る',k:'back',n:1},
- {e:'🍱',l:'お弁当いらない',k:'note'},{e:'🏃',l:'部活で遅い',k:'back'},
- {e:'🛒',l:'買い物するよ',k:'note'},{e:'👌',l:'了解',k:'note'},
-];
-const COLORS=['#5b8def','#e86a92','#3faf7a','#f0a23b','#9a6ce0','#2fb2b5'];
-const init=()=>({me:'m',dark:false,big:false,
- members:[{id:'p',n:'パパ',e:'👨',c:0},{id:'m',n:'ママ',e:'👩',c:1},{id:'k1',n:'はると',e:'👦',c:2},{id:'k2',n:'ゆい',e:'👧',c:3}],
- presets:DEFAULT_PRESETS.slice(),
- st:{p:{meal:false,back:'22時ごろ',notes:['飲み会']},m:{meal:true,back:'',notes:['パート 9-15時'],word:'牛乳を買ってきてくれる人いる？'},k1:{meal:null,back:'',notes:['部活']},k2:{meal:true,back:'17時',notes:['ピアノ 16時']}},
- words:[]});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const dayKey=()=>new Date(Date.now()-4*3600e3).toDateString();
-const KEY='fb-mock4';
-let S;try{S=JSON.parse(localStorage.getItem(KEY))||init()}catch(e){S=init()}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const M=id=>S.members.find(m=>m.id===id);
-const col=m=>COLORS[m.c%COLORS.length];
-const today=()=>{const d=new Date(Date.now()-4*3600e3);return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）'};
-const av=m=>`<span class="av" style="background:color-mix(in srgb,${col(m)} 22%,transparent)">${m.e}</span>`;
-const show=id=>document.getElementById(id).style.display='flex',hide=id=>document.getElementById(id).style.display='none';
-let undo=null,toastT;
-
-function apply(i){
- const p=S.presets[i],s=S.st[S.me];undo=JSON.parse(JSON.stringify(S));
- if(p.k==='meal-no')s.meal=false;else if(p.k==='meal-yes')s.meal=true;else if(p.k==='back')s.back=p.l;
- else s.notes=[p.l,...s.notes.filter(n=>n!==p.l)].slice(0,3);
- save();render();toast(`「${esc(p.l)}」を家族に送りました${p.n?' 🔔':''}`,true);
-}
-function toast(msg,canUndo){
- const t=document.getElementById('toast');
- t.innerHTML='<b>✓</b>'+msg+(canUndo?'<button id="undoB">取り消す</button>':'');t.style.display='block';
- t.style.bottom=(document.querySelector('.dock').offsetHeight+10)+'px';
- if(canUndo)document.getElementById('undoB').onclick=()=>{if(undo){const keep={me:S.me,dark:S.dark,big:S.big};S=undo;Object.assign(S,keep);undo=null;save();render()}};
- clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3500);
-}
-function meal(s){
- if(s.meal===true)return '<div class="meal y"><i>🍴</i>夕飯いる</div>';
- if(s.meal===false)return '<div class="meal n"><i>✕</i>夕飯いらない</div>';
- return '<div class="meal u"><i>？</i>夕飯 未回答</div>';
-}
-function dinner(){
- const no=S.members.filter(m=>S.st[m.id].meal===false),un=S.members.filter(m=>S.st[m.id].meal===null);
- const n=S.members.length-no.length;
- const bar=S.members.map(m=>{const v=S.st[m.id].meal;return `<i style="background:${v===true?'var(--ok)':v===false?'var(--ng)':'color-mix(in srgb,var(--wait) 50%,transparent)'}"></i>`}).join('');
- const line=(t,ms,c)=>ms.length?`<div class="dl" style="--c:${c}">${t}：${ms.map(m=>esc(m.n)).join('・')}</div>`:'';
- return `<div class="dinner"><div><div class="lbl">今夜の夕飯</div><div class="num">${n}<small>人分</small></div></div>
-  <div class="right"><div class="bar">${bar}</div>${line('いらない',no,'var(--ng)')}${line('未回答',un,'var(--wait)')}${!no.length&&!un.length?'<div class="dl none">全員そろいます</div>':''}</div></div>`;
-}
-function render(){
- document.body.className=(S.dark?'dark':'')+(S.big?' big':'');
- document.getElementById('darkBtn').classList.toggle('on',S.dark);
- document.getElementById('bigBtn').classList.toggle('on',S.big);
- document.getElementById('meSel').innerHTML=S.members.map(m=>`<option value="${m.id}" ${m.id===S.me?'selected':''}>${esc(m.n)}</option>`).join('');
- S.members.forEach(m=>{if(!S.st[m.id])S.st[m.id]={meal:null,back:'',notes:[]}});
- const me=M(S.me);
- const cards=S.members.map(m=>{const s=S.st[m.id];return `<div class="card ${m.id===S.me?'me':''}" style="--mc:${col(m)}">
-   <div class="nm">${av(m)}${esc(m.n)}${m.id===S.me?'<span class="me">自分</span>':''}</div>${meal(s)}
-   ${s.back||s.notes.length?`<div class="tags">${s.back?`<span class="tag">🕖 ${esc(s.back)}</span>`:''}${s.notes.map(n=>`<span class="tag">${esc(n)}</span>`).join('')}</div>`:''}
-   ${s.word?`<div class="word">${esc(s.word)}</div>`:''}</div>`}).join('');
- const btns=S.presets.map((p,i)=>`<button class="pb" onclick="apply(${i})"><span class="e">${p.e}</span>${esc(p.l)}</button>`).join('');
- document.getElementById('phone').innerHTML=`<div class="scroll">
-   <div class="head"><div><div class="date">${today()}</div><h2>きょうの家族</h2></div><button class="gear" onclick="openM()" title="設定">⚙︎</button></div>
-   ${dinner()}<div class="grid">${cards}</div></div>
-   <div class="dock"><div class="who">${av(me)}${esc(me.n)}として、ワンタップで伝える</div>
-   <div class="row">${btns}<button class="pb ac" onclick="openWord()"><span class="e">💬</span>ひとこと</button><button class="pb plus" onclick="openAdd()"><span class="e">＋</span>ボタンを作る</button></div></div>
-   <div class="toast" id="toast"></div><div class="notif" id="notif"></div>`;
-}
-function openWord(){
- document.getElementById('wtext').value=S.st[S.me].word||'';
- document.getElementById('wrecent').innerHTML=S.words.slice(0,6).map(x=>`<button onclick="document.getElementById('wtext').value=this.textContent">${esc(x)}</button>`).join('');
- document.getElementById('wsave').checked=false;show('wmodal');
-}
-function sendWord(){const v=document.getElementById('wtext').value.trim();if(!v)return;S.st[S.me].word=v;S.words=[v,...S.words.filter(w=>w!==v)].slice(0,6);if(document.getElementById('wsave').checked)S.presets.push({e:'💬',l:v,k:'note',n:0});hide('wmodal');save();render();toast('ひとことを出しました')}
-function clearWord(){S.st[S.me].word='';hide('wmodal');save();render();toast('ひとことを消しました')}
-function resetDay(){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.day=dayKey();save();render();toast('朝 4 時：全員を未回答に戻しました')}
-function remind(){const un=S.members.filter(m=>S.st[m.id].meal===null),n=document.getElementById('notif');
- n.innerHTML=un.length?`<b>家族ボード ・ 17:00</b>🍽 夕飯の回答がまだです（${un.map(m=>esc(m.n)).join('・')} に届きます）`:'<b>家族ボード ・ 17:00</b>全員回答済みなので通知は出ません';
- n.style.display='block';setTimeout(()=>n.style.display='none',4000)}
-function openM(){renderP();show('modal')}
-function openAdd(){openM();const l=document.getElementById('nL');l.scrollIntoView({block:'center'});l.focus()}
-function renderP(){
- document.getElementById('mlist').innerHTML=S.members.map((m,i)=>`<div class="prow"><span class="e">${m.e}</span>${esc(m.n)}<button class="x" onclick="delM(${i})">削除</button></div>`).join('');
- document.getElementById('plist').innerHTML=S.presets.map((p,i)=>`<div class="prow"><span class="e">${p.e}</span>${esc(p.l)}${p.n?' 🔔':''}<span class="kind">${{'meal-no':'夕飯✕','meal-yes':'夕飯◯',back:'帰り',note:'予定'}[p.k]}</span><button class="x" onclick="delP(${i})">削除</button></div>`).join('')}
-function delM(i){if(S.members.length<=1)return;const id=S.members[i].id;S.members.splice(i,1);if(S.me===id)S.me=S.members[0].id;save();renderP();render()}
-function delP(i){S.presets.splice(i,1);save();renderP();render()}
-document.getElementById('addM').onclick=()=>{const n=document.getElementById('mN').value.trim();if(!n)return;S.members.push({id:'u'+Date.now(),n,e:document.getElementById('mE').value||'🙂',c:S.members.length});document.getElementById('mN').value='';save();renderP();render()};
-document.getElementById('addBtn').onclick=()=>{const l=document.getElementById('nL').value.trim();if(!l)return;S.presets.push({e:document.getElementById('nE').value||'⭐',l,k:document.getElementById('nK').value,n:document.getElementById('nN').checked?1:0});document.getElementById('nL').value='';save();renderP();render()};
-document.getElementById('darkBtn').onclick=()=>{S.dark=!S.dark;save();render()};
-document.getElementById('bigBtn').onclick=()=>{S.big=!S.big;save();render()};
-document.getElementById('meSel').onchange=e=>{S.me=e.target.value;save();render()};
-document.querySelectorAll('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)m.style.display='none'});
-if(!S.day)S.day=dayKey();
-if(S.day!==dayKey()){S.members.forEach(m=>S.st[m.id]={meal:null,back:'',notes:[],word:''});S.day=dayKey();save()}
-render();
-</script>
 </body>
 </html>
